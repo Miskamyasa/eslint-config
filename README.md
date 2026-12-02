@@ -49,9 +49,18 @@ export default createConfig({
 |---|---|---|---|
 | `tsconfigRootDir` | `string` | `process.cwd()` | Root directory for TypeScript project service |
 | `ignores` | `string[]` | `[]` | Additional glob patterns to ignore |
+| `react` | `boolean` | `true` | Enable React and React Hooks linting |
 | `jsonc` | `boolean` | `true` | Enable JSON/JSONC/JSON5 linting |
 
 ### Disabling configs
+
+For projects without React, set `react: false`. Import settings and rules stay the same.
+
+```ts
+export default createConfig({react: false})
+```
+
+To disable JSON/JSONC/JSON5 linting, set `jsonc: false`.
 
 ```ts
 export default createConfig({

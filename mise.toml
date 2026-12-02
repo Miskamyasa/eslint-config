@@ -4,7 +4,7 @@ node = "26.13.1"
 pnpm = "12.22.0"
 
 # Ai related
-pi = "0.87.1"
+pi = "1.7.0"
 
 [tasks.setup]
 run = "pnpm install --frozen-lockfile"

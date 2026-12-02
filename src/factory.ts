@@ -36,6 +36,7 @@ export function createConfig(
   const {
     tsconfigRootDir = process.cwd(),
     ignores = [],
+    react: enableReact = true,
     jsonc: enableJsonc = true,
   } = options
 
@@ -64,7 +65,7 @@ export function createConfig(
     ...imports(),
 
     // React
-    ...react(),
+    ...(enableReact ? react() : []),
 
     // Stylistic
     ...stylistic(),
