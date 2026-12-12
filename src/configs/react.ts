@@ -3,6 +3,7 @@ import type {Linter} from "eslint"
 import reactHooksPlugin from "eslint-plugin-react-hooks"
 
 import {GLOB_SRC} from "../globs"
+import {namedHookFunctions} from "../rules/named-hook-functions"
 
 export function react(): Linter.Config[] {
   const preset = reactPlugin.configs["recommended-typescript"]
@@ -14,6 +15,11 @@ export function react(): Linter.Config[] {
       plugins: {
         ...preset.plugins,
         "react-hooks": reactHooksPlugin as unknown as Record<string, unknown>,
+        "miskamyasa": {
+          rules: {
+            "named-hook-functions": namedHookFunctions,
+          },
+        },
       },
       settings: preset.settings,
     },
@@ -32,6 +38,7 @@ export function react(): Linter.Config[] {
       rules: {
         "react-hooks/rules-of-hooks": "error",
         "react-hooks/exhaustive-deps": "error",
+        "miskamyasa/named-hook-functions": "error",
       },
     },
   ]

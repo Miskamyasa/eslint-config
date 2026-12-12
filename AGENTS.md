@@ -28,6 +28,8 @@ src/
     react.ts            # @eslint-react + react-hooks plugin setup + rules
     javascript.ts       # CommonJS overrides for .js/.cjs files
     jsonc.ts            # eslint-plugin-jsonc setup + rules for JSON/JSONC/JSON5
+  rules/
+    named-hook-functions.ts  # Local rule: named function expressions for React hook callbacks and effect cleanups
 eslint.config.ts        # Dogfoods the local source
 tsup.config.ts          # Build configuration
 tsconfig.json           # TypeScript configuration
